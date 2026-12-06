@@ -1,0 +1,11 @@
+{
+  "name": "legend-media-api",
+  "version": "1.1.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "vercel dev",
+    "check": "node --check lib/media.js && node --check api/health.js && node --check api/search.js && node --check api/song.js && node --check api/video.js && node --check api/download.js"
+  }
+}
