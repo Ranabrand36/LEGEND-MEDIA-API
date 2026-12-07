@@ -47,6 +47,16 @@ All endpoints use \`GET\`. When \`API_KEY\` is configured, pass it as \`x-api-ke
 
 \`limit\` can be from 1 to 10 (default 5). The API returns at most that many results after provider fallback.
 
+For Archive.org downloads, the response includes `downloadUrl` for the first matching file. To select a particular returned file, pass its exact filename as `file`. Add `redirect=1` to make the API respond with an HTTP 302 redirect to that direct file URL:
+
+```text
+/api/download?provider=archive.org&id=ITEM_ID&type=song
+/api/download?provider=archive.org&id=ITEM_ID&type=song&file=TRACK.mp3
+/api/download?provider=archive.org&id=ITEM_ID&type=song&file=TRACK.mp3&redirect=1
+```
+
+The redirect sends the user to the provider-hosted file. Vercel does not proxy or store the media bytes.
+
 ## Example requests
 
 \`\`\`bash
